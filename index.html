@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <meta name="theme-color" content="#1a0a0f" />
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+  <meta name="theme-color" content="#120810"/>
   <title>French Guy in Budapest 🇫🇷🇭🇺</title>
 
   <!-- Google Analytics -->
@@ -15,790 +15,770 @@
     gtag('config', 'G-JR8LTLDJ1H');
   </script>
 
-  <!-- Google Fonts -->
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:wght@200;300;400;500&display=swap" rel="stylesheet">
 
   <style>
-    /* ── CSS Variables ─────────────────────────────────── */
+    /* ════════════════════════════════════════
+       TOKENS
+    ════════════════════════════════════════ */
     :root {
-      --rose-deep:    #8B1A3A;
-      --rose-mid:     #C2527A;
-      --rose-gold:    #C89B82;
-      --rose-light:   #E8C4CE;
-      --blush:        #F5DDE4;
-      --cream:        #FDF6F0;
-      --dark:         #1a0a0f;
-      --dark-mid:     #2e1220;
-      --gold:         #D4A96A;
-      --gold-light:   #EDD9B4;
+      --ink:          #120810;
+      --ink2:         #1e0f1a;
+      --plum:         #6B1140;
+      --rose:         #B03060;
+      --blush:        #D4748A;
+      --petal:        #EEB8C4;
+      --gold:         #C8963C;
+      --gold-lt:      #E8C878;
+      --cream:        #FDF0E8;
       --white:        #FFFFFF;
-      --glass:        rgba(255,255,255,0.07);
-      --glass-border: rgba(200,155,130,0.25);
-      --shadow-rose:  0 8px 48px rgba(139,26,58,0.35);
-      --shadow-gold:  0 4px 24px rgba(212,169,106,0.2);
-      --font-display: 'Cormorant Garamond', serif;
-      --font-body:    'Jost', sans-serif;
-      --transition:   cubic-bezier(0.23, 1, 0.32, 1);
+      --g-border:     rgba(212,116,138,.22);
+      --g-fill:       rgba(255,255,255,.055);
+      --g-fill2:      rgba(255,255,255,.025);
+      --shadow-plum:  0 12px 60px rgba(107,17,64,.45);
+      --shadow-rose:  0 6px 32px rgba(176,48,96,.3);
+      --f-display:    'Playfair Display', Georgia, serif;
+      --f-body:       'DM Sans', sans-serif;
+      --ease:         cubic-bezier(.22,1,.36,1);
     }
 
-    /* ── Reset & Base ──────────────────────────────────── */
+    /* ════════════════════════════════════════
+       RESET
+    ════════════════════════════════════════ */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     html { scroll-behavior: smooth; }
-
     body {
-      font-family: var(--font-body);
-      background: var(--dark);
+      font-family: var(--f-body);
+      background: var(--ink);
       color: var(--cream);
       min-height: 100vh;
       overflow-x: hidden;
-      cursor: default;
     }
 
-    /* ── Particle Canvas ───────────────────────────────── */
-    #particle-canvas {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    /* ── Main Layout ───────────────────────────────────── */
-    .page-wrapper {
-      position: relative;
-      z-index: 1;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 0 20px 60px;
-    }
-
-    /* ── Background gradient mesh ──────────────────────── */
-    .bg-mesh {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
+    /* ════════════════════════════════════════
+       BACKGROUND
+    ════════════════════════════════════════ */
+    .bg {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
       background:
-        radial-gradient(ellipse 80% 60% at 20% 10%, rgba(139,26,58,0.22) 0%, transparent 60%),
-        radial-gradient(ellipse 60% 40% at 80% 80%, rgba(200,155,130,0.15) 0%, transparent 55%),
-        radial-gradient(ellipse 50% 50% at 50% 50%, rgba(46,18,32,0.8) 0%, transparent 100%),
-        linear-gradient(160deg, #1a0a0f 0%, #120610 50%, #1e0e18 100%);
-      pointer-events: none;
+        radial-gradient(ellipse 70% 55% at 15% 5%,  rgba(107,17,64,.28) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 85% 90%, rgba(200,150,60,.14) 0%, transparent 55%),
+        radial-gradient(ellipse 60% 60% at 50% 50%, rgba(30,15,26,.7)  0%, transparent 100%),
+        linear-gradient(160deg, #120810 0%, #0d060e 60%, #180d15 100%);
     }
 
-    /* ── Header ────────────────────────────────────────── */
+    /* grain overlay */
+    .bg::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity: .025;
+    }
+
+    canvas#fx { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+    /* ════════════════════════════════════════
+       LAYOUT
+    ════════════════════════════════════════ */
+    .wrap {
+      position: relative; z-index: 1;
+      max-width: 500px; margin: 0 auto;
+      padding: 0 22px 80px;
+    }
+
+    /* ════════════════════════════════════════
+       HEADER
+    ════════════════════════════════════════ */
     .header {
-      width: 100%;
-      max-width: 480px;
       text-align: center;
-      padding: 56px 0 40px;
+      padding: 60px 0 44px;
       opacity: 0;
-      animation: fadeSlideDown 1s var(--transition) 0.2s forwards;
+      animation: slideDown .9s var(--ease) .15s forwards;
     }
 
-    .header-flags {
-      font-size: 2rem;
-      letter-spacing: 6px;
-      margin-bottom: 16px;
-      display: block;
-    }
+    .flags { font-size: 2.2rem; letter-spacing: 8px; display: block; margin-bottom: 20px; }
 
-    .header-title {
-      font-family: var(--font-display);
-      font-size: clamp(2rem, 8vw, 2.8rem);
-      font-weight: 300;
-      line-height: 1.15;
-      color: var(--white);
-      letter-spacing: 0.5px;
-      margin-bottom: 4px;
-    }
-
-    .header-title em {
-      font-style: italic;
-      color: var(--rose-gold);
-    }
-
-    .header-divider {
-      width: 60px;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--rose-gold), transparent);
-      margin: 20px auto;
-    }
-
-    .header-sub {
-      font-size: 0.95rem;
-      font-weight: 300;
-      color: var(--gold-light);
-      line-height: 1.6;
-      letter-spacing: 0.2px;
-      max-width: 320px;
-      margin: 0 auto 20px;
-    }
-
-    .header-meta {
-      font-size: 0.72rem;
-      font-weight: 200;
-      color: rgba(237,217,180,0.5);
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      line-height: 1.8;
-    }
-
-    /* ── Card Container ────────────────────────────────── */
-    .card {
-      width: 100%;
-      max-width: 480px;
-      background: var(--glass);
-      border: 1px solid var(--glass-border);
-      border-radius: 24px;
-      padding: 32px 28px;
-      margin-bottom: 18px;
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      box-shadow: var(--shadow-rose), inset 0 1px 0 rgba(255,255,255,0.06);
-      opacity: 0;
-      transform: translateY(24px);
-    }
-
-    .card.visible {
-      animation: fadeSlideUp 0.7s var(--transition) forwards;
-    }
-
-    .card:nth-child(2) { animation-delay: 0.1s; }
-    .card:nth-child(3) { animation-delay: 0.2s; }
-    .card:nth-child(4) { animation-delay: 0.3s; }
-
-    /* ── Question Number ───────────────────────────────── */
-    .question-num {
-      font-size: 0.65rem;
-      font-weight: 500;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--rose-gold);
-      margin-bottom: 10px;
-      display: block;
-    }
-
-    .question-text {
-      font-family: var(--font-display);
-      font-size: clamp(1.15rem, 4vw, 1.35rem);
+    .headline {
+      font-family: var(--f-display);
+      font-size: clamp(2.1rem, 9vw, 3rem);
       font-weight: 400;
-      font-style: italic;
+      line-height: 1.1;
       color: var(--white);
-      line-height: 1.4;
-      margin-bottom: 22px;
+    }
+    .headline em { font-style: italic; color: var(--petal); }
+
+    .rule {
+      width: 56px; height: 1px; margin: 22px auto;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
     }
 
-    /* ── Option Buttons ────────────────────────────────── */
-    .options-grid {
+    .sub {
+      font-size: .95rem; font-weight: 300;
+      color: var(--gold-lt); line-height: 1.65;
+      max-width: 300px; margin: 0 auto 18px;
+    }
+
+    .meta {
+      font-size: .68rem; font-weight: 200;
+      letter-spacing: 2.5px; text-transform: uppercase;
+      color: rgba(232,200,120,.4); line-height: 1.9;
+    }
+
+    /* ════════════════════════════════════════
+       QUESTION STEPS
+    ════════════════════════════════════════ */
+    .step {
+      margin-bottom: 20px;
+      opacity: 0; transform: translateY(28px);
+      transition: opacity .65s var(--ease), transform .65s var(--ease);
+    }
+    .step.in { opacity: 1; transform: translateY(0); }
+
+    .card {
+      background: var(--g-fill);
+      border: 1px solid var(--g-border);
+      border-radius: 22px;
+      padding: 28px 24px;
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      box-shadow: var(--shadow-plum), inset 0 1px 0 rgba(255,255,255,.06);
+      transition: box-shadow .4s;
+    }
+    .card:hover { box-shadow: var(--shadow-plum), 0 0 0 1px rgba(212,116,138,.28), inset 0 1px 0 rgba(255,255,255,.06); }
+
+    .q-num {
+      font-size: .62rem; font-weight: 500;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: var(--blush); display: block; margin-bottom: 10px;
+    }
+
+    .q-text {
+      font-family: var(--f-display);
+      font-size: clamp(1.05rem, 3.8vw, 1.25rem);
+      font-style: italic; font-weight: 400;
+      color: var(--white); line-height: 1.45;
+      margin-bottom: 20px;
+    }
+
+    /* ════════════════════════════════════════
+       OPTIONS
+    ════════════════════════════════════════ */
+    .opts {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
 
-    .option-btn {
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(200,155,130,0.2);
+    .opt {
+      background: var(--g-fill2);
+      border: 1px solid rgba(212,116,138,.18);
       border-radius: 14px;
-      padding: 14px 12px;
-      font-family: var(--font-body);
-      font-size: 0.82rem;
-      font-weight: 300;
-      color: var(--blush);
-      letter-spacing: 0.2px;
+      padding: 14px 10px;
+      font-family: var(--f-body);
+      font-size: .8rem; font-weight: 300;
+      color: var(--petal);
       cursor: pointer;
-      transition: all 0.3s var(--transition);
-      text-align: center;
-      line-height: 1.3;
-      position: relative;
-      overflow: hidden;
+      transition: all .3s var(--ease);
+      text-align: center; line-height: 1.35;
+      position: relative; overflow: hidden;
+      -webkit-tap-highlight-color: transparent;
     }
-
-    .option-btn::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, rgba(200,155,130,0.12), rgba(139,26,58,0.12));
-      opacity: 0;
-      transition: opacity 0.3s;
-    }
-
-    .option-btn:hover {
-      border-color: var(--rose-gold);
+    .opt:hover {
+      border-color: var(--blush);
       color: var(--white);
       transform: translateY(-2px);
-      box-shadow: 0 6px 24px rgba(139,26,58,0.25);
+      box-shadow: 0 6px 22px rgba(176,48,96,.28);
+      background: rgba(176,48,96,.12);
     }
-
-    .option-btn:hover::before { opacity: 1; }
-
-    .option-btn.selected {
-      background: linear-gradient(135deg, rgba(139,26,58,0.4), rgba(200,155,130,0.2));
-      border-color: var(--rose-gold);
+    .opt.chosen {
+      background: linear-gradient(135deg, rgba(107,17,64,.5), rgba(176,48,96,.3));
+      border-color: var(--petal);
       color: var(--white);
-      box-shadow: 0 4px 20px rgba(139,26,58,0.3), inset 0 1px 0 rgba(255,255,255,0.1);
+      box-shadow: 0 4px 20px rgba(107,17,64,.4), inset 0 1px 0 rgba(255,255,255,.1);
+    }
+    .opt.chosen::after {
+      content: '✦';
+      position: absolute; top: 5px; right: 7px;
+      font-size: .55rem; color: var(--gold-lt); opacity: .8;
     }
 
-    .option-btn.selected::after {
-      content: '✓';
-      position: absolute;
-      top: 6px;
-      right: 8px;
-      font-size: 0.65rem;
-      color: var(--rose-gold);
+    /* ════════════════════════════════════════
+       FLIRT QUOTE TOAST
+    ════════════════════════════════════════ */
+    .quote-toast {
+      margin-top: 14px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(107,17,64,.35), rgba(200,150,60,.15));
+      border: 1px solid rgba(200,150,60,.25);
+      font-family: var(--f-display);
+      font-size: .92rem; font-style: italic;
+      color: var(--gold-lt);
+      line-height: 1.5;
+      text-align: center;
+      opacity: 0; transform: translateY(6px) scale(.98);
+      transition: opacity .4s var(--ease), transform .4s var(--ease);
+      min-height: 0; max-height: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .quote-toast.show {
+      opacity: 1; transform: translateY(0) scale(1);
+      min-height: unset; max-height: 120px;
     }
 
-    /* ── Contact Fields Card ───────────────────────────── */
-    .field-label {
-      font-size: 0.7rem;
-      font-weight: 400;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--rose-gold);
+    /* ════════════════════════════════════════
+       CONTACT STEP
+    ════════════════════════════════════════ */
+    .field { margin-bottom: 14px; }
+    .field:last-child { margin-bottom: 0; }
+
+    .field label {
       display: block;
-      margin-bottom: 6px;
+      font-size: .63rem; font-weight: 400;
+      letter-spacing: 2.5px; text-transform: uppercase;
+      color: var(--blush); margin-bottom: 7px;
     }
 
-    .field-group {
-      margin-bottom: 16px;
-    }
-
-    .field-group:last-of-type { margin-bottom: 0; }
-
-    .field-input {
+    .field input,
+    .field textarea {
       width: 100%;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(200,155,130,0.2);
+      background: var(--g-fill2);
+      border: 1px solid rgba(212,116,138,.18);
       border-radius: 12px;
       padding: 13px 16px;
-      font-family: var(--font-body);
-      font-size: 0.88rem;
-      font-weight: 300;
+      font-family: var(--f-body);
+      font-size: .88rem; font-weight: 300;
       color: var(--white);
-      transition: all 0.3s var(--transition);
       outline: none;
       -webkit-appearance: none;
+      transition: border-color .3s, box-shadow .3s, background .3s;
     }
-
-    .field-input::placeholder {
-      color: rgba(237,217,180,0.25);
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: rgba(238,184,196,.22);
       font-style: italic;
     }
+    .field input:focus,
+    .field textarea:focus {
+      border-color: var(--blush);
+      background: rgba(176,48,96,.08);
+      box-shadow: 0 0 0 3px rgba(212,116,138,.12);
+    }
+    .field textarea { resize: none; height: 76px; line-height: 1.55; }
 
-    .field-input:focus {
-      border-color: var(--rose-gold);
-      background: rgba(200,155,130,0.07);
-      box-shadow: 0 0 0 3px rgba(200,155,130,0.1);
+    /* ════════════════════════════════════════
+       PROGRESS BAR
+    ════════════════════════════════════════ */
+    .progress-wrap {
+      display: flex; align-items: center; gap: 10px;
+      margin: 0 0 24px;
+      opacity: 0; animation: fadeIn .6s var(--ease) .8s forwards;
+    }
+    .progress-bar {
+      flex: 1; height: 3px; border-radius: 2px;
+      background: rgba(255,255,255,.08);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; border-radius: 2px;
+      background: linear-gradient(90deg, var(--plum), var(--petal));
+      width: 0%;
+      transition: width .6s var(--ease);
+    }
+    .progress-label {
+      font-size: .65rem; font-weight: 300;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      color: rgba(238,184,196,.45);
+      white-space: nowrap;
     }
 
-    textarea.field-input {
-      resize: none;
-      height: 80px;
-      line-height: 1.5;
-    }
-
-    /* ── Submit Button ─────────────────────────────────── */
+    /* ════════════════════════════════════════
+       SUBMIT BUTTON
+    ════════════════════════════════════════ */
     .submit-wrap {
-      width: 100%;
-      max-width: 480px;
-      opacity: 0;
-      animation: fadeSlideUp 0.7s var(--transition) 0.5s forwards;
+      margin-top: 24px;
+      opacity: 0; transform: translateY(16px);
+      transition: opacity .5s var(--ease), transform .5s var(--ease);
     }
+    .submit-wrap.in { opacity: 1; transform: translateY(0); }
 
     .submit-btn {
       width: 100%;
-      padding: 18px 32px;
-      background: linear-gradient(135deg, var(--rose-deep) 0%, var(--rose-mid) 60%, var(--rose-gold) 100%);
-      border: none;
-      border-radius: 16px;
-      font-family: var(--font-display);
-      font-size: 1.1rem;
-      font-style: italic;
-      font-weight: 400;
-      letter-spacing: 1px;
+      padding: 19px 32px;
+      background: linear-gradient(135deg, var(--plum) 0%, var(--rose) 55%, var(--blush) 100%);
+      border: none; border-radius: 16px;
+      font-family: var(--f-display);
+      font-size: 1.08rem; font-style: italic; font-weight: 400;
+      letter-spacing: .5px;
       color: var(--white);
       cursor: pointer;
-      transition: all 0.4s var(--transition);
-      box-shadow: var(--shadow-rose), 0 2px 0 rgba(255,255,255,0.08) inset;
-      position: relative;
-      overflow: hidden;
+      position: relative; overflow: hidden;
+      box-shadow: var(--shadow-rose), inset 0 1px 0 rgba(255,255,255,.1);
+      transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+      -webkit-tap-highlight-color: transparent;
     }
-
     .submit-btn::before {
       content: '';
-      position: absolute;
-      top: 0; left: -100%;
-      width: 100%; height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
-      transition: left 0.5s var(--transition);
+      position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.13), transparent);
+      transition: left .55s var(--ease);
     }
-
-    .submit-btn:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 16px 56px rgba(139,26,58,0.5), 0 2px 0 rgba(255,255,255,0.1) inset;
-    }
-
+    .submit-btn:hover { transform: translateY(-3px); box-shadow: 0 20px 60px rgba(107,17,64,.55), inset 0 1px 0 rgba(255,255,255,.12); }
     .submit-btn:hover::before { left: 100%; }
-
     .submit-btn:active { transform: translateY(-1px); }
+    .submit-btn:disabled { pointer-events: none; opacity: .7; }
 
-    .submit-btn.loading {
-      pointer-events: none;
-      opacity: 0.8;
-    }
-
-    /* ── Success Screen ────────────────────────────────── */
-    .success-screen {
+    /* ════════════════════════════════════════
+       SUCCESS SCREEN
+    ════════════════════════════════════════ */
+    #success {
       display: none;
-      width: 100%;
-      max-width: 480px;
       text-align: center;
-      padding: 48px 28px;
+      padding: 72px 0 40px;
     }
-
-    .success-screen.show {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      animation: fadeSlideUp 0.8s var(--transition) forwards;
-    }
-
-    .success-heart {
-      font-size: 3.5rem;
-      animation: heartbeat 1.6s ease-in-out infinite;
-      margin-bottom: 24px;
+    #success.show {
       display: block;
+      animation: slideDown .9s var(--ease) forwards;
     }
 
     .success-card {
-      background: var(--glass);
-      border: 1px solid rgba(200,155,130,0.3);
+      background: var(--g-fill);
+      border: 1px solid rgba(212,116,138,.3);
       border-radius: 28px;
-      padding: 40px 28px;
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      box-shadow: var(--shadow-rose);
+      padding: 44px 28px 36px;
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      box-shadow: var(--shadow-plum);
     }
 
-    .success-title {
-      font-family: var(--font-display);
+    .s-heart {
+      font-size: 3.6rem;
+      display: block; margin-bottom: 24px;
+      animation: heartPulse 1.8s ease-in-out infinite;
+    }
+
+    .s-title {
+      font-family: var(--f-display);
       font-size: clamp(1.6rem, 7vw, 2.2rem);
-      font-weight: 300;
-      font-style: italic;
+      font-style: italic; font-weight: 400;
       color: var(--white);
-      margin-bottom: 12px;
-      line-height: 1.2;
+      margin-bottom: 14px; line-height: 1.2;
     }
 
-    .success-sub {
-      font-size: 0.95rem;
-      font-weight: 300;
-      color: var(--gold-light);
-      line-height: 1.65;
-      margin-bottom: 10px;
+    .s-line {
+      font-size: .93rem; font-weight: 300;
+      color: var(--gold-lt); line-height: 1.7; margin-bottom: 6px;
     }
 
-    .success-city {
-      font-size: 0.78rem;
-      font-weight: 200;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: rgba(200,155,130,0.6);
-      margin-top: 20px;
+    .s-city {
+      margin-top: 24px;
+      font-size: .67rem; font-weight: 200;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: rgba(212,116,138,.45);
     }
 
-    /* ── Footer ────────────────────────────────────────── */
-    .footer {
-      opacity: 0;
-      animation: fadeIn 1s var(--transition) 1.2s forwards;
-      text-align: center;
-      padding-top: 32px;
-      font-size: 0.68rem;
-      font-weight: 200;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: rgba(237,217,180,0.25);
+    /* ════════════════════════════════════════
+       FOOTER
+    ════════════════════════════════════════ */
+    footer {
+      text-align: center; margin-top: 40px;
+      font-size: .65rem; font-weight: 200;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: rgba(232,200,120,.2);
+      opacity: 0; animation: fadeIn 1s var(--ease) 1.4s forwards;
     }
 
-    /* ── Hidden iframe for form submission ─────────────── */
-    #hidden-iframe { display: none; width: 0; height: 0; }
-
-    /* ── Animations ────────────────────────────────────── */
-    @keyframes fadeSlideDown {
-      from { opacity: 0; transform: translateY(-20px); }
+    /* ════════════════════════════════════════
+       KEYFRAMES
+    ════════════════════════════════════════ */
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-18px); }
       to   { opacity: 1; transform: translateY(0); }
     }
-
-    @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(24px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
     @keyframes fadeIn {
-      from { opacity: 0; }
-      to   { opacity: 1; }
+      from { opacity: 0; } to { opacity: 1; }
     }
-
-    @keyframes heartbeat {
+    @keyframes heartPulse {
       0%, 100% { transform: scale(1); }
-      14%       { transform: scale(1.18); }
-      28%       { transform: scale(1); }
-      42%       { transform: scale(1.12); }
-      70%       { transform: scale(1); }
+      15%       { transform: scale(1.2); }
+      30%       { transform: scale(1); }
+      45%       { transform: scale(1.12); }
+      60%       { transform: scale(1); }
     }
 
-    @keyframes float {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50%       { transform: translateY(-12px) rotate(8deg); }
-    }
-
-    @keyframes shimmer {
-      0%   { background-position: -200% center; }
-      100% { background-position: 200% center; }
-    }
-
-    /* ── Responsive ────────────────────────────────────── */
+    /* ════════════════════════════════════════
+       RESPONSIVE
+    ════════════════════════════════════════ */
     @media (max-width: 360px) {
-      .page-wrapper { padding: 0 14px 48px; }
-      .card { padding: 24px 20px; }
-      .options-grid { grid-template-columns: 1fr; }
+      .wrap { padding: 0 14px 60px; }
+      .card { padding: 22px 16px; }
+      .opts { grid-template-columns: 1fr; }
     }
-
     @media (min-width: 520px) {
-      .card { padding: 36px 36px; }
+      .card { padding: 34px 32px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Background mesh -->
-  <div class="bg-mesh" aria-hidden="true"></div>
+<div class="bg" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
 
-  <!-- Particle canvas -->
-  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+<!-- Hidden iframe — Google Form posts here, user stays on page -->
+<iframe id="gf-frame" name="gf-frame" style="display:none;width:0;height:0;border:0;" aria-hidden="true"></iframe>
 
-  <!-- Hidden iframe for Google Form submission -->
-  <iframe id="hidden-iframe" name="hidden-iframe" title="form submission"></iframe>
+<!-- ══ MAIN PAGE ══════════════════════════════════════ -->
+<div class="wrap" id="main">
 
-  <!-- Main Page -->
-  <div class="page-wrapper" id="main-page">
+  <!-- Header -->
+  <header class="header">
+    <span class="flags">🇫🇷 🇭🇺</span>
+    <h1 class="headline"><em>French Guy</em><br>in Budapest</h1>
+    <div class="rule"></div>
+    <p class="sub">Before you disappear into the Budapest night, answer 3 quick questions…</p>
+    <p class="meta" id="meta-line"></p>
+  </header>
 
-    <!-- ── Header ── -->
-    <header class="header">
-      <span class="header-flags">🇫🇷 🇭🇺</span>
-      <h1 class="header-title">
-        <em>French Guy</em><br>in Budapest
-      </h1>
-      <div class="header-divider"></div>
-      <p class="header-sub">
-        Before you disappear into the Budapest night, answer 3 quick questions...
-      </p>
-      <p class="header-meta" id="header-meta">
-        <!-- Filled by JS -->
-      </p>
-    </header>
+  <!-- Progress -->
+  <div class="progress-wrap" id="progress-wrap">
+    <div class="progress-bar"><div class="progress-fill" id="prog-fill"></div></div>
+    <span class="progress-label" id="prog-label">0 / 3</span>
+  </div>
 
-    <!-- ── Question 1 ── -->
-    <div class="card" data-card="1">
-      <span class="question-num">Question 01 / 03</span>
-      <p class="question-text">"If we accidentally meet again next month, what would be our story?"</p>
-      <div class="options-grid" data-group="q1">
-        <button class="option-btn" data-value="Coffee in Budapest" onclick="selectOption(this, 'q1')">☕ Coffee in Budapest</button>
-        <button class="option-btn" data-value="Sunset walk" onclick="selectOption(this, 'q1')">🌅 Sunset walk</button>
-        <button class="option-btn" data-value="Secret adventure" onclick="selectOption(this, 'q1')">🗝️ Secret adventure</button>
-        <button class="option-btn" data-value="You'll have to surprise me" onclick="selectOption(this, 'q1')">✨ You'll have to surprise me</button>
+  <!-- ── Q1 ── -->
+  <div class="step" id="step-1">
+    <div class="card">
+      <span class="q-num">Question 01 / 03</span>
+      <p class="q-text">"If we accidentally meet again next month, what would be our story?"</p>
+      <div class="opts" data-q="q1">
+        <button class="opt" data-value="Coffee in Budapest" data-quote="Coffee with you sounds like the beginning of something dangerously good ☕">☕ Coffee in Budapest</button>
+        <button class="opt" data-value="Sunset walk" data-quote="Golden hour with you? Even the Danube would be jealous 🌅">🌅 Sunset walk</button>
+        <button class="opt" data-value="Secret adventure" data-quote="A secret adventure… I like the way your mind works 🗝️">🗝️ Secret adventure</button>
+        <button class="opt" data-value="You'll have to surprise me" data-quote="Oh, I do love a challenge. Consider it accepted ✨">✨ You'll have to surprise me</button>
       </div>
-    </div>
-
-    <!-- ── Question 2 ── -->
-    <div class="card" data-card="2">
-      <span class="question-num">Question 02 / 03</span>
-      <p class="question-text">"What made you stop and scan this page?"</p>
-      <div class="options-grid" data-group="q2">
-        <button class="option-btn" data-value="The French accent" onclick="selectOption(this, 'q2')">🥐 The French accent</button>
-        <button class="option-btn" data-value="The confidence" onclick="selectOption(this, 'q2')">🔥 The confidence</button>
-        <button class="option-btn" data-value="Pure curiosity" onclick="selectOption(this, 'q2')">🔍 Pure curiosity</button>
-        <button class="option-btn" data-value="Something I can't explain" onclick="selectOption(this, 'q2')">💫 Something I can't explain</button>
-      </div>
-    </div>
-
-    <!-- ── Question 3 + Contact ── -->
-    <div class="card" data-card="3">
-      <span class="question-num">Question 03 / 03</span>
-      <p class="question-text">"How should future-you find me again?"</p>
-
-      <div class="field-group">
-        <label class="field-label" for="instagram">Instagram</label>
-        <input id="instagram" class="field-input" type="text" name="entry.215276394" placeholder="@yourhandle" autocomplete="off" spellcheck="false">
-      </div>
-
-      <div class="field-group">
-        <label class="field-label" for="snapchat">Snapchat</label>
-        <input id="snapchat" class="field-input" type="text" name="entry.488887555" placeholder="your username" autocomplete="off" spellcheck="false">
-      </div>
-
-      <div class="field-group">
-        <label class="field-label" for="whatsapp">WhatsApp</label>
-        <input id="whatsapp" class="field-input" type="tel" name="entry.1588942277" placeholder="+36 your number" autocomplete="off">
-      </div>
-
-      <div class="field-group">
-        <label class="field-label" for="facebook">Facebook</label>
-        <input id="facebook" class="field-input" type="text" name="entry.1885173288" placeholder="your name or profile" autocomplete="off" spellcheck="false">
-      </div>
-
-      <div class="field-group">
-        <label class="field-label" for="message">Something to add… (optional)</label>
-        <textarea id="message" class="field-input" name="entry.316931595" placeholder="A thought, a hint, a mystery… 🌙" spellcheck="false"></textarea>
-      </div>
-    </div>
-
-    <!-- ── Submit ── -->
-    <div class="submit-wrap">
-      <button class="submit-btn" id="submit-btn" onclick="handleSubmit()">
-        Send my answer into the night →
-      </button>
-    </div>
-
-    <!-- ── Footer ── -->
-    <footer class="footer">
-      Made with curiosity · Budapest, Hungary
-    </footer>
-
-  </div><!-- /main-page -->
-
-  <!-- ── Success Screen ── -->
-  <div class="success-screen" id="success-screen">
-    <span class="success-heart">💗</span>
-    <div class="success-card">
-      <p class="success-title">✨ Mission accomplished.</p>
-      <p class="success-sub">Now I'm officially curious about you too.</p>
-      <p class="success-sub">See you somewhere in Budapest.</p>
-      <p class="success-city">Budapest · Hungary · <span id="success-year"></span></p>
+      <div class="quote-toast" id="qt-q1"></div>
     </div>
   </div>
 
-  <script>
-    /* ────────────────────────────────────────────────────
-       DATE & META
-    ──────────────────────────────────────────────────── */
-    (function() {
-      const now = new Date();
-      const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-      const dateStr = now.toLocaleDateString('en-US', options);
-      document.getElementById('header-meta').innerHTML =
-        dateStr + '<br>Created in Budapest, Hungary';
-      document.getElementById('success-year').textContent = now.getFullYear();
-    })();
+  <!-- ── Q2 ── -->
+  <div class="step" id="step-2">
+    <div class="card">
+      <span class="q-num">Question 02 / 03</span>
+      <p class="q-text">"What made you stop and scan this page?"</p>
+      <div class="opts" data-q="q2">
+        <button class="opt" data-value="The French accent" data-quote="Guilty as charged — they said it was a weapon, they were right 🥐">🥐 The French accent</button>
+        <button class="opt" data-value="The confidence" data-quote="Confidence is just knowing what you bring to the table 🔥">🔥 The confidence</button>
+        <button class="opt" data-value="Pure curiosity" data-quote="Curiosity is how every great story starts 🔍">🔍 Pure curiosity</button>
+        <button class="opt" data-value="Something I can't explain" data-quote="The best things never come with an explanation 💫">💫 Something I can't explain</button>
+      </div>
+      <div class="quote-toast" id="qt-q2"></div>
+    </div>
+  </div>
 
-    /* ────────────────────────────────────────────────────
-       CARD ANIMATION (IntersectionObserver)
-    ──────────────────────────────────────────────────── */
-    const cards = document.querySelectorAll('.card');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
+  <!-- ── Q3 ── -->
+  <div class="step" id="step-3">
+    <div class="card">
+      <span class="q-num">Question 03 / 03</span>
+      <p class="q-text">"How should future-you find me again?"</p>
 
-    cards.forEach((card, i) => {
-      card.style.animationDelay = (0.1 + i * 0.15) + 's';
-      observer.observe(card);
-    });
+      <div class="field">
+        <label for="f-ig">Instagram</label>
+        <input id="f-ig" type="text" placeholder="@yourhandle" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="field">
+        <label for="f-sc">Snapchat</label>
+        <input id="f-sc" type="text" placeholder="your username" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="field">
+        <label for="f-wa">WhatsApp</label>
+        <input id="f-wa" type="tel" placeholder="+36 your number" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="f-fb">Facebook</label>
+        <input id="f-fb" type="text" placeholder="your name or profile" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="field">
+        <label for="f-msg">Leave a hint… (optional)</label>
+        <textarea id="f-msg" placeholder="A thought, a mystery, a dare… 🌙" spellcheck="false"></textarea>
+      </div>
+    </div>
 
-    /* ────────────────────────────────────────────────────
-       QUESTION SELECTION
-    ──────────────────────────────────────────────────── */
-    const answers = { q1: '', q2: '' };
+    <div class="submit-wrap" id="submit-wrap">
+      <button class="submit-btn" id="submit-btn" onclick="doSubmit()">
+        Send my answer into the night →
+      </button>
+    </div>
+  </div>
 
-    function selectOption(btn, group) {
-      const siblings = document.querySelectorAll(`[data-group="${group}"] .option-btn`);
-      siblings.forEach(b => b.classList.remove('selected'));
-      btn.classList.add('selected');
-      answers[group] = btn.dataset.value;
+  <footer>Made with curiosity · Budapest, Hungary</footer>
+</div><!-- /main -->
 
-      // GA tracking
+<!-- ══ SUCCESS ════════════════════════════════════════ -->
+<div class="wrap" id="success">
+  <div class="success-card">
+    <span class="s-heart">💗</span>
+    <p class="s-title">✨ Mission accomplished.</p>
+    <p class="s-line">Now I'm officially curious about you too.</p>
+    <p class="s-line">See you somewhere in Budapest.</p>
+    <p class="s-city">Budapest · Hungary · <span id="s-year"></span></p>
+  </div>
+</div>
+
+<script>
+/* ════════════════════════════════════════════════════
+   STATE
+════════════════════════════════════════════════════ */
+const answers = { q1: '', q2: '' };
+let answeredCount = 0;
+
+/* ════════════════════════════════════════════════════
+   DATE META
+════════════════════════════════════════════════════ */
+(function(){
+  const d = new Date();
+  const str = d.toLocaleDateString('en-US', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+  document.getElementById('meta-line').innerHTML = str + '<br>Created in Budapest, Hungary';
+  document.getElementById('s-year').textContent = d.getFullYear();
+})();
+
+/* ════════════════════════════════════════════════════
+   INTERSECTION OBSERVER — animate steps in
+════════════════════════════════════════════════════ */
+const stepEls = document.querySelectorAll('.step');
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, { threshold: 0.1 });
+stepEls.forEach(s => io.observe(s));
+
+/* ════════════════════════════════════════════════════
+   PROGRESS
+════════════════════════════════════════════════════ */
+function updateProgress() {
+  const pct = (answeredCount / 3) * 100;
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('prog-label').textContent = answeredCount + ' / 3';
+}
+
+/* ════════════════════════════════════════════════════
+   OPTION SELECTION + QUOTE
+════════════════════════════════════════════════════ */
+document.querySelectorAll('.opts').forEach(group => {
+  group.querySelectorAll('.opt').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const q    = group.dataset.q;
+      const prev = answers[q];
+      const toast = document.getElementById('qt-' + q);
+
+      // deselect all in group
+      group.querySelectorAll('.opt').forEach(b => b.classList.remove('chosen'));
+      btn.classList.add('chosen');
+
+      // store answer
+      if (!prev) answeredCount++;
+      answers[q] = btn.dataset.value;
+      updateProgress();
+
+      // show quote
+      toast.textContent = btn.dataset.quote;
+      toast.classList.add('show');
+
+      // reveal submit when Q3 is visible and both Q1+Q2 answered
+      maybeRevealSubmit();
+
+      // GA
       if (typeof gtag !== 'undefined') {
-        gtag('event', 'option_selected', {
-          event_category: 'engagement',
-          event_label: group + ' — ' + btn.dataset.value
-        });
-      }
-    }
-
-    /* ────────────────────────────────────────────────────
-       FORM SUBMISSION
-    ──────────────────────────────────────────────────── */
-    function handleSubmit() {
-      const instagram = document.getElementById('instagram').value.trim();
-      const snapchat  = document.getElementById('snapchat').value.trim();
-      const whatsapp  = document.getElementById('whatsapp').value.trim();
-      const facebook  = document.getElementById('facebook').value.trim();
-      const message   = document.getElementById('message').value.trim();
-
-      // Build Google Form URL
-      const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdR2-uzpYdcXZBq7lAc3iXh-Jeg7gQEi9l0ru2OPFk1QN8eg/formResponse';
-
-      const params = new URLSearchParams({
-        'entry.215276394': instagram,
-        'entry.488887555': snapchat,
-        'entry.1588942277': whatsapp,
-        'entry.1885173288': facebook,
-        'entry.316931595': [answers.q1, answers.q2, message].filter(Boolean).join(' | ')
-      });
-
-      // Submit via hidden iframe (stay on page)
-      const iframe = document.getElementById('hidden-iframe');
-      const form = document.createElement('form');
-      form.method = 'POST';
-      form.action = FORM_URL;
-      form.target = 'hidden-iframe';
-      form.style.display = 'none';
-
-      const fields = [
-        ['entry.215276394', instagram],
-        ['entry.488887555', snapchat],
-        ['entry.1588942277', whatsapp],
-        ['entry.1885173288', facebook],
-        ['entry.316931595', [answers.q1, answers.q2, message].filter(Boolean).join(' | ')]
-      ];
-
-      fields.forEach(([name, value]) => {
-        const input = document.createElement('input');
-        input.type = 'hidden';
-        input.name = name;
-        input.value = value;
-        form.appendChild(input);
-      });
-
-      document.body.appendChild(form);
-      form.submit();
-      document.body.removeChild(form);
-
-      // GA event
-      if (typeof gtag !== 'undefined') {
-        gtag('event', 'form_submission', {
-          event_category: 'conversion',
-          event_label: 'night_out_form'
-        });
+        gtag('event', 'option_selected', { event_category: 'engagement', event_label: q + ': ' + btn.dataset.value });
       }
 
-      // Show success
-      const btn = document.getElementById('submit-btn');
-      btn.classList.add('loading');
-      btn.textContent = '💗 Sending…';
-
+      // smooth scroll to next unanswered question
       setTimeout(() => {
-        document.getElementById('main-page').style.display = 'none';
-        const success = document.getElementById('success-screen');
-        success.classList.add('show');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }, 900);
-    }
+        if (q === 'q1' && !answers.q2) {
+          document.getElementById('step-2').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else if (q === 'q2') {
+          document.getElementById('step-3').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 420);
+    });
+  });
+});
 
-    /* ────────────────────────────────────────────────────
-       PARTICLE HEARTS CANVAS
-    ──────────────────────────────────────────────────── */
-    (function() {
-      const canvas = document.getElementById('particle-canvas');
-      const ctx    = canvas.getContext('2d');
-      let W, H, particles;
+function maybeRevealSubmit() {
+  // show submit button once step-3 is visible (just always show it since it's last)
+  const wrap = document.getElementById('submit-wrap');
+  wrap.classList.add('in');
+}
+// also reveal on scroll into step-3
+new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) document.getElementById('submit-wrap').classList.add('in');
+  });
+}, { threshold: 0.15 }).observe(document.getElementById('step-3'));
 
-      const COLORS = [
-        'rgba(200,155,130,',
-        'rgba(194,82,122,',
-        'rgba(139,26,58,',
-        'rgba(212,169,106,',
-        'rgba(232,196,206,'
-      ];
+/* ════════════════════════════════════════════════════
+   FORM SUBMISSION
+   — Bundles Q1+Q2 answers + user message into entry.316931595
+   — Individual contact fields go to their own entries
+   — Posts to hidden iframe so page never navigates away
+════════════════════════════════════════════════════ */
+const FORM_ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLSdR2-uzpYdcXZBq7lAc3iXh-Jeg7gQEi9l0ru2OPFk1QN8eg/formResponse';
 
-      const SHAPES = ['heart', 'circle', 'circle', 'circle']; // mostly dots, some hearts
+function doSubmit() {
+  const ig  = document.getElementById('f-ig').value.trim();
+  const sc  = document.getElementById('f-sc').value.trim();
+  const wa  = document.getElementById('f-wa').value.trim();
+  const fb  = document.getElementById('f-fb').value.trim();
+  const msg = document.getElementById('f-msg').value.trim();
 
-      function resize() {
-        W = canvas.width  = window.innerWidth;
-        H = canvas.height = window.innerHeight;
-      }
+  // Build bundled answers string for the message field
+  const parts = [];
+  if (answers.q1) parts.push('Q1: ' + answers.q1);
+  if (answers.q2) parts.push('Q2: ' + answers.q2);
+  if (msg)        parts.push('Note: ' + msg);
+  const bundled = parts.join(' | ');
 
-      function createParticle() {
-        return {
-          x:     Math.random() * W,
-          y:     H + 20 + Math.random() * 40,
-          size:  1.5 + Math.random() * 5,
-          speed: 0.25 + Math.random() * 0.5,
-          drift: (Math.random() - 0.5) * 0.3,
-          alpha: 0.08 + Math.random() * 0.18,
-          color: COLORS[Math.floor(Math.random() * COLORS.length)],
-          shape: SHAPES[Math.floor(Math.random() * SHAPES.length)],
-          phase: Math.random() * Math.PI * 2,
-          freq:  0.005 + Math.random() * 0.008
-        };
-      }
+  // Button loading state
+  const btn = document.getElementById('submit-btn');
+  btn.disabled = true;
+  btn.textContent = '💗 Sending…';
 
-      function drawHeart(cx, cy, size, color, alpha) {
-        ctx.save();
-        ctx.translate(cx, cy);
-        ctx.scale(size / 10, size / 10);
+  // Build and submit a real <form> targeting the hidden iframe
+  const f = document.createElement('form');
+  f.method  = 'POST';
+  f.action  = FORM_ACTION;
+  f.target  = 'gf-frame';
+  f.style.cssText = 'position:absolute;left:-9999px;visibility:hidden;';
+
+  const fields = [
+    ['entry.215276394', ig],
+    ['entry.488887555', sc],
+    ['entry.1588942277', wa],
+    ['entry.1885173288', fb],
+    ['entry.316931595', bundled]
+  ];
+
+  fields.forEach(([name, val]) => {
+    const inp = document.createElement('input');
+    inp.type  = 'hidden';
+    inp.name  = name;
+    inp.value = val;
+    f.appendChild(inp);
+  });
+
+  document.body.appendChild(f);
+  f.submit();
+  // Remove form from DOM shortly after (already submitted)
+  setTimeout(() => { try { document.body.removeChild(f); } catch(e){} }, 2000);
+
+  // GA conversion event
+  if (typeof gtag !== 'undefined') {
+    gtag('event', 'form_submission', { event_category: 'conversion', event_label: 'night_out_form' });
+  }
+
+  // Show success after brief delay
+  setTimeout(showSuccess, 900);
+}
+
+function showSuccess() {
+  document.getElementById('main').style.display    = 'none';
+  const s = document.getElementById('success');
+  s.style.display = 'block';
+  s.classList.add('show');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ════════════════════════════════════════════════════
+   PARTICLE CANVAS — hearts + glitter
+════════════════════════════════════════════════════ */
+(function(){
+  const cvs = document.getElementById('fx');
+  const ctx = cvs.getContext('2d');
+  let W, H, ps;
+
+  const COLS = [
+    'rgba(212,116,138,',
+    'rgba(176,48,96,',
+    'rgba(107,17,64,',
+    'rgba(200,150,60,',
+    'rgba(238,184,196,'
+  ];
+
+  function resize() {
+    W = cvs.width  = window.innerWidth;
+    H = cvs.height = window.innerHeight;
+  }
+
+  function make() {
+    return {
+      x:     Math.random() * W,
+      y:     H + 30 + Math.random() * 60,
+      r:     1 + Math.random() * 4.5,
+      vy:    0.2 + Math.random() * 0.55,
+      vx:    (Math.random() - .5) * 0.25,
+      a:     0.05 + Math.random() * 0.18,
+      c:     COLS[Math.floor(Math.random() * COLS.length)],
+      heart: Math.random() < 0.22,
+      phase: Math.random() * Math.PI * 2,
+      freq:  0.004 + Math.random() * 0.009
+    };
+  }
+
+  function heart(cx, cy, s, color, alpha) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    const sc = s / 9;
+    ctx.scale(sc, sc);
+    ctx.beginPath();
+    ctx.moveTo(0, -2);
+    ctx.bezierCurveTo(-5, -8, -10, -2, -10, 3);
+    ctx.bezierCurveTo(-10, 8,  0,  13,  0, 13);
+    ctx.bezierCurveTo(  0, 13, 10,  8,  10, 3);
+    ctx.bezierCurveTo( 10, -2,  5, -8,   0, -2);
+    ctx.closePath();
+    ctx.fillStyle = color + alpha + ')';
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function init() {
+    resize();
+    ps = Array.from({ length: 60 }, make);
+    ps.forEach(p => { p.y = Math.random() * H; });
+  }
+
+  function tick() {
+    ctx.clearRect(0, 0, W, H);
+    ps.forEach((p, i) => {
+      p.y -= p.vy;
+      p.x += p.vx + Math.sin(p.phase) * 0.28;
+      p.phase += p.freq;
+
+      if (p.heart) {
+        heart(p.x, p.y, p.r, p.c, p.a);
+      } else {
         ctx.beginPath();
-        ctx.moveTo(0, -3);
-        ctx.bezierCurveTo(-5, -8, -10, -3, -10, 2);
-        ctx.bezierCurveTo(-10, 7, 0, 13, 0, 13);
-        ctx.bezierCurveTo(0, 13, 10, 7, 10, 2);
-        ctx.bezierCurveTo(10, -3, 5, -8, 0, -3);
-        ctx.closePath();
-        ctx.fillStyle = color + alpha + ')';
+        ctx.arc(p.x, p.y, p.r * 0.55, 0, Math.PI * 2);
+        ctx.fillStyle = p.c + p.a + ')';
         ctx.fill();
-        ctx.restore();
       }
 
-      function init() {
-        resize();
-        particles = Array.from({ length: 55 }, createParticle);
-        // Scatter initial positions
-        particles.forEach(p => { p.y = Math.random() * H; });
-      }
+      if (p.y < -20 || p.x < -20 || p.x > W + 20) ps[i] = make();
+    });
+    requestAnimationFrame(tick);
+  }
 
-      function animate() {
-        ctx.clearRect(0, 0, W, H);
+  window.addEventListener('resize', () => {
+    resize();
+    ps.forEach(p => { p.x = Math.random() * W; });
+  });
 
-        particles.forEach((p, i) => {
-          p.y     -= p.speed;
-          p.x     += p.drift + Math.sin(p.phase) * 0.3;
-          p.phase += p.freq;
-
-          if (p.shape === 'heart') {
-            drawHeart(p.x, p.y, p.size, p.color, p.alpha);
-          } else {
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.size * 0.6, 0, Math.PI * 2);
-            ctx.fillStyle = p.color + p.alpha + ')';
-            ctx.fill();
-          }
-
-          // Reset when off-screen
-          if (p.y < -20 || p.x < -20 || p.x > W + 20) {
-            particles[i] = createParticle();
-          }
-        });
-
-        requestAnimationFrame(animate);
-      }
-
-      window.addEventListener('resize', () => {
-        resize();
-        particles.forEach(p => {
-          p.x = Math.random() * W;
-        });
-      });
-
-      init();
-      animate();
-    })();
-  </script>
+  init(); tick();
+})();
+</script>
 </body>
 </html>
